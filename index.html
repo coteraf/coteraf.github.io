@@ -1,939 +1,842 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Coteraf S.R.L. - Especialistas en detección de filtraciones sin romper, inspección de propiedades, remodelaciones y diseños hidrosanitarios en Santo Domingo, República Dominicana."
-    />
-    <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <title>Coteraf S.R.L. | Detección de Filtraciones e Inspección</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    />
-    <link rel="stylesheet" href="styles.css?v=3" />
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  </head>
-  <body>
-    <!-- Barra de Navegación Superior -->
-    <header class="navbar" id="navbar">
-      <div class="container nav-container">
-        <a href="#inicio" class="logo">
-          <div class="logo-icon">
-            <i class="fa-solid fa-droplet-slash"></i>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="description" content="Coteraf S.R.L. – Detección de filtraciones, fugas de agua e inspección de vicios constructivos en República Dominicana usando tecnología térmica y geófonos." />
+  <meta name="keywords" content="filtraciones, fugas de agua, inspección apartamentos, vicios constructivos, cámara térmica, geófono, República Dominicana" />
+  <meta property="og:title" content="Coteraf S.R.L. – Detección de Filtraciones y Fugas" />
+  <meta property="og:description" content="Protege tu inversión con tecnología de inspección térmica avanzada." />
+  <meta property="og:type" content="website" />
+  <title>Coteraf S.R.L. – Soluciones que Construyen Tranquilidad</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="styles.css?v=6" />
+
+  <style>
+    #mainNav {
+      background: rgba(10, 22, 40, 0.98) !important;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 14px 0 !important;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    #mainNav .css-logo-container,
+    .site-footer .css-logo-container {
+      display: inline-flex !important;
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      justify-content: flex-start !important;
+      gap: 0 !important;
+      position: relative !important;
+    }
+
+    #mainNav .css-logo-container > .css-icon,
+    .site-footer .css-logo-container > .css-icon {
+      position: relative !important;
+      inset: auto !important;
+      top: 12px !important;
+      left: -6px !important;
+      flex: 0 0 auto !important;
+      align-self: flex-start !important;
+    }
+
+    #mainNav .css-logo-container > .css-text-wrapper,
+    .site-footer .css-logo-container > .css-text-wrapper {
+      position: relative !important;
+      flex: 0 0 auto !important;
+      align-self: flex-start !important;
+      margin: 0 !important;
+    }
+  </style>
+</head>
+<body>
+
+  <header id="mainHeader" class="site-header">
+    <nav class="navbar navbar-expand-lg" id="mainNav">
+      <div class="container">
+
+        <a class="navbar-brand brand-logo css-logo-container" href="#inicio">
+          <div class="css-icon">
+            <div class="css-chimney"></div>
+            <div class="css-roof-left">
+              <div class="css-road-lines"></div>
+            </div>
+            <div class="css-roof-right"></div>
           </div>
-          <div class="logo-text">
-            <span class="brand-name">COTERAF</span>
-            <span class="brand-sub">S.R.L.</span>
+          <div class="css-text-wrapper">
+            <div class="css-brand-name">Coteraf<span class="css-brand-srl">S.R.L.</span></div>
+            <div class="css-brand-tagline">
+              <span class="css-brand-line"></span>
+              SOLUCIÓN A TUS PROYECTOS
+            </div>
           </div>
         </a>
+        
+        <button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse"
+          data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
+          aria-label="Toggle navigation">
+          <span class="toggler-bar"></span>
+          <span class="toggler-bar"></span>
+          <span class="toggler-bar"></span>
+        </button>
 
-        <nav class="nav-links" id="nav-links">
-          <a href="#inicio" class="nav-link active">Inicio</a>
-          <a href="#servicios" class="nav-link">Servicios</a>
-          <a href="#tecnologia" class="nav-link">Tecnología</a>
-          <a href="#nosotros" class="nav-link">Nosotros</a>
-          <a href="#resenas" class="nav-link">Reseñas</a>
-          <a href="#contacto" class="nav-link">Contacto</a>
-        </nav>
-
-        <div class="nav-actions">
-          <button
-            type="button"
-            class="btn-admin-nav"
-            id="btn-abrir-login"
-            title="Acceso Administrativo"
-          >
-            <i class="fa-solid fa-user-shield"></i>
-          </button>
-          <a
-            href="https://wa.me/18099124200?text=Hola%20Coteraf%20S.R.L.,%20me%20gustar%C3%ADa%20solicitar%20una%20inspecci%C3%B3n%20o%20cotizaci%C3%B3n."
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-primary btn-sm"
-          >
-            <i class="fa-brands fa-whatsapp"></i> Cotizar Ahora
-          </a>
-          <button
-            class="menu-toggle"
-            id="menu-toggle"
-            aria-label="Abrir menú de navegación"
-          >
-            <i class="fa-solid fa-bars"></i>
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <!-- Hero Section -->
-    <section class="hero" id="inicio">
-      <div class="hero-overlay"></div>
-      <div class="container hero-content">
-        <div class="hero-badge">
-          <i class="fa-solid fa-shield-halved"></i> Soluciones Técnicas en
-          República Dominicana
-        </div>
-        <h1>
-          Detectamos y resolvemos filtraciones
-          <span class="highlight">sin romper innecesariamente</span>
-        </h1>
-        <p class="hero-subtitle">
-          En <strong>Coteraf S.R.L.</strong> combinamos diagnóstico técnico
-          especializado con tecnología avanzada para localizar fugas ocultas,
-          inspeccionar propiedades y ejecutar reparaciones definitivas en Santo
-          Domingo y todo el país.
-        </p>
-        <div class="hero-buttons">
-          <a href="#contacto" class="btn btn-primary btn-lg">
-            <i class="fa-solid fa-calendar-check"></i> Solicitar Inspección
-          </a>
-          <a
-            href="https://wa.me/18099124200?text=Hola%20Coteraf%20S.R.L.,%20tengo%20un%20problema%20de%20filtraci%C3%B3n%20y%20necesito%20ayuda."
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-whatsapp btn-lg"
-          >
-            <i class="fa-brands fa-whatsapp"></i> Hablar por WhatsApp
-          </a>
-        </div>
-
-        <div class="hero-trust">
-          <div class="trust-item">
-            <i class="fa-solid fa-circle-check"></i>
-            <span>Diagnóstico de Alta Precisión</span>
-          </div>
-          <div class="trust-item">
-            <i class="fa-solid fa-circle-check"></i>
-            <span>Ahorro en Demoliciones</span>
-          </div>
-          <div class="trust-item">
-            <i class="fa-solid fa-circle-check"></i>
-            <span>Garantía Profesional</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Franja de Estadísticas / Valor -->
-    <section class="stats-bar">
-      <div class="container stats-grid">
-        <div class="stat-card">
-          <div class="stat-number">100%</div>
-          <div class="stat-label">Enfoque en solución definitiva</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">0</div>
-          <div class="stat-label">Rompimientos a ciegas</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">4</div>
-          <div class="stat-label">Servicios especializados</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">SDQ</div>
-          <div class="stat-label">Cobertura en Santo Domingo y RD</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Sección de Servicios -->
-    <section class="services section-padding" id="servicios">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Lo que hacemos</span>
-          <h2>Nuestros Servicios Especializados</h2>
-          <p>
-            Ofrecemos un acompañamiento integral desde el diagnóstico inicial
-            hasta la entrega final de la obra reparada.
-          </p>
-        </div>
-
-        <div class="services-grid">
-          <!-- Servicio 1 -->
-          <div class="service-card">
-            <div class="service-icon">
-              <i class="fa-solid fa-magnifying-glass-location"></i>
-            </div>
-            <h3>Inspección de Apartamentos y Propiedades</h3>
-            <p>
-              Evaluación técnica exhaustiva antes o después de comprar, alquilar
-              o entregar un inmueble. Identificamos vicios ocultos, humedad y
-              fallas estructurales o sanitarias.
-            </p>
-            <ul class="service-features">
-              <li>
-                <i class="fa-solid fa-check"></i> Informe técnico detallado
-              </li>
-              <li>
-                <i class="fa-solid fa-check"></i> Revisión de redes hidráulicas
-              </li>
-              <li>
-                <i class="fa-solid fa-check"></i> Prevención de daños futuros
-              </li>
-            </ul>
-            <a
-              href="https://wa.me/18099124200?text=Hola%20Coteraf,%20me%20interesa%20el%20servicio%20de%20Inspecci%C3%B3n%20de%20Apartamentos."
-              target="_blank"
-              rel="noopener noreferrer"
-              class="service-link"
-            >
-              Solicitar inspección <i class="fa-solid fa-arrow-right"></i>
-            </a>
-          </div>
-
-          <!-- Servicio 2 (Destacado) -->
-          <div class="service-card featured">
-            <div class="featured-ribbon">Servicio Estrella</div>
-            <div class="service-icon">
-              <i class="fa-solid fa-water"></i>
-            </div>
-            <h3>Detección y Reparación de Filtraciones</h3>
-            <p>
-              Localizamos el origen exacto de fugas de agua en tuberías
-              presurizadas, desagües, techos y muros utilizando equipos no
-              invasivos, ejecutando la reparación puntual.
-            </p>
-            <ul class="service-features">
-              <li>
-                <i class="fa-solid fa-check"></i> Localización exacta sin
-                destruir
-              </li>
-              <li>
-                <i class="fa-solid fa-check"></i> Reparación limpia y
-                garantizada
-              </li>
-              <li>
-                <i class="fa-solid fa-check"></i> Solución a humedad y moho
-              </li>
-            </ul>
-            <a
-              href="https://wa.me/18099124200?text=Hola%20Coteraf,%20necesito%20detectar%20y%20reparar%20una%20filtraci%C3%B3n."
-              target="_blank"
-              rel="noopener noreferrer"
-              class="service-link"
-            >
-              Resolver filtración <i class="fa-solid fa-arrow-right"></i>
-            </a>
-          </div>
-
-          <!-- Servicio 3 -->
-          <div class="service-card">
-            <div class="service-icon">
-              <i class="fa-solid fa-trowel-bricks"></i>
-            </div>
-            <h3>Obras y Remodelaciones</h3>
-            <p>
-              Ejecutamos trabajos de albañilería, impermeabilización,
-              adecuación de espacios y restauración de áreas afectadas por el
-              agua con acabados de primera calidad.
-            </p>
-            <ul class="service-features">
-              <li>
-                <i class="fa-solid fa-check"></i> Impermeabilización de techos
-              </li>
-              <li>
-                <i class="fa-solid fa-check"></i> Remodelación de baños y
-                cocinas
-              </li>
-              <li>
-                <i class="fa-solid fa-check"></i> Acabados limpios y puntuales
-              </li>
-            </ul>
-            <a
-              href="https://wa.me/18099124200?text=Hola%20Coteraf,%20quiero%20cotizar%20un%20proyecto%20de%20Obra%20o%20Remodelaci%C3%B3n."
-              target="_blank"
-              rel="noopener noreferrer"
-              class="service-link"
-            >
-              Cotizar obra <i class="fa-solid fa-arrow-right"></i>
-            </a>
-          </div>
-
-          <!-- Servicio 4 -->
-          <div class="service-card">
-            <div class="service-icon">
-              <i class="fa-solid fa-compass-drafting"></i>
-            </div>
-            <h3>Diseños Hidrosanitarios</h3>
-            <p>
-              Planificación, cálculo y diseño técnico de redes de agua potable,
-              aguas residuales y drenaje pluvial para proyectos residenciales y
-              comerciales.
-            </p>
-            <ul class="service-features">
-              <li>
-                <i class="fa-solid fa-check"></i> Planos y memorias de cálculo
-              </li>
-              <li>
-                <i class="fa-solid fa-check"></i> Optimización de presión y
-                caudal
-              </li>
-              <li>
-                <i class="fa-solid fa-check"></i> Cumplimiento de normativas
-                técnicas
-              </li>
-            </ul>
-            <a
-              href="https://wa.me/18099124200?text=Hola%20Coteraf,%20necesito%20informaci%C3%B3n%20sobre%20Dise%C3%B1os%20Hidrosanitarios."
-              target="_blank"
-              rel="noopener noreferrer"
-              class="service-link"
-            >
-              Consultar diseño <i class="fa-solid fa-arrow-right"></i>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Sección de Tecnología / Metodología -->
-    <section class="technology section-padding bg-dark" id="tecnologia">
-      <div class="container">
-        <div class="tech-wrapper">
-          <div class="tech-content">
-            <span class="section-tag tag-light">Tecnología de Diagnóstico</span>
-            <h2>¿Por qué adivinar dónde está la fuga cuando podemos verla?</h2>
-            <p>
-              El método tradicional implica romper pisos y paredes hasta
-              encontrar el tubo roto, generando costos altísimos y escombros. En
-              <strong>Coteraf S.R.L.</strong> aplicamos protocolos técnicos de
-              detección no destructiva.
-            </p>
-
-            <div class="tech-steps">
-              <div class="tech-step">
-                <div class="step-num">01</div>
-                <div class="step-info">
-                  <h4>Termografía y Medición de Humedad</h4>
-                  <p>
-                    Identificamos patrones térmicos anómalos y concentraciones
-                    de humedad ocultas detrás de muros y losas.
-                  </p>
-                </div>
-              </div>
-              <div class="tech-step">
-                <div class="step-num">02</div>
-                <div class="step-info">
-                  <h4>Pruebas de Presión y Escucha Acústica</h4>
-                  <p>
-                    Aislamos circuitos hidráulicos para confirmar pérdidas de
-                    carga y ubicar el punto exacto de fuga.
-                  </p>
-                </div>
-              </div>
-              <div class="tech-step">
-                <div class="step-num">03</div>
-                <div class="step-info">
-                  <h4>Intervención Quirúrgica y Garantizada</h4>
-                  <p>
-                    Abrimos únicamente en el punto exacto del problema,
-                    reparamos con materiales certificados y dejamos el área
-                    lista.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="tech-visual">
-            <div class="visual-card">
-              <div class="visual-header">
-                <span class="dot red"></span>
-                <span class="dot yellow"></span>
-                <span class="dot green"></span>
-                <span class="visual-title">Protocolo Coteraf S.R.L.</span>
-              </div>
-              <div class="visual-body">
-                <div class="comparison-box bad">
-                  <div class="comp-title">
-                    <i class="fa-solid fa-xmark"></i> Método Tradicional
-                  </div>
-                  <ul>
-                    <li>Demoliciones extensas e innecesarias</li>
-                    <li>Alto costo en cerámica y albañilería</li>
-                    <li>Semanas de polvo, ruido e incomodidad</li>
-                  </ul>
-                </div>
-                <div class="comparison-box good">
-                  <div class="comp-title">
-                    <i class="fa-solid fa-check"></i> Método Coteraf S.R.L.
-                  </div>
-                  <ul>
-                    <li>Diagnóstico preciso antes de intervenir</li>
-                    <li>Ahorro de hasta un 70% en reparación</li>
-                    <li>Solución rápida, limpia y documentada</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Sección Nosotros -->
-    <section class="about section-padding" id="nosotros">
-      <div class="container about-grid">
-        <div class="about-info">
-          <span class="section-tag">Sobre Coteraf S.R.L.</span>
-          <h2>Compromiso técnico, honestidad y resultados reales</h2>
-          <p>
-            Somos una empresa dominicana ubicada en
-            <strong>Gazcue, Santo Domingo</strong>, dedicada a brindar
-            soluciones definitivas en el área de detección de filtraciones,
-            inspección técnica de inmuebles, diseños hidrosanitarios y
-            remodelaciones.
-          </p>
-          <p>
-            Sabemos el estrés y el daño patrimonial que causa una filtración no
-            atendida a tiempo. Por eso trabajamos con rigor técnico,
-            transparencia en cada presupuesto y respeto por su propiedad.
-          </p>
-          <div class="about-highlights">
-            <div class="highlight-box">
-              <i class="fa-solid fa-location-dot"></i>
-              <div>
-                <strong>Ubicación Estratégica</strong>
-                <span
-                  >Calle José Gabriel García, Esq. El Número, Gazcue, Santo
-                  Domingo</span
-                >
-              </div>
-            </div>
-            <div class="highlight-box">
-              <i class="fa-solid fa-user-tie"></i>
-              <div>
-                <strong>Atención Directa y Profesional</strong>
-                <span>Evaluación personalizada para hogares y empresas</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="about-cta-card">
-          <h3>¿Tienes humedad, manchas en el techo o facturas altas de agua?</h3>
-          <p>
-            No esperes a que el daño comprometa la estructura o el acero de tu
-            propiedad. Agenda una visita técnica hoy mismo.
-          </p>
-          <ul class="cta-checklist">
-            <li>
-              <i class="fa-solid fa-shield-check"></i> Filtraciones entre
-              pisos de apartamentos
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+            <li class="nav-item"><a class="nav-link nav-custom" href="#inicio">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link nav-custom" href="#servicios">Servicios</a></li>
+            <li class="nav-item"><a class="nav-link nav-custom" href="#proceso">Proceso</a></li>
+            <li class="nav-item"><a class="nav-link nav-custom" href="#testimonios">Reseñas</a></li>
+            <li class="nav-item"><a class="nav-link nav-custom" href="#contacto">Contacto</a></li>
+            <li class="nav-item">
+              <a class="nav-link nav-custom" href="javascript:void(0)" id="btn-abrir-login" data-bs-toggle="modal" data-bs-target="#modalLogin">Admin</a>
+              <a class="nav-link nav-custom d-none" href="javascript:void(0)" id="btn-cerrar-sesion" style="color: #ff6b6b !important;">Salir</a>
             </li>
-            <li>
-              <i class="fa-solid fa-shield-check"></i> Humedad por capilaridad
-              en paredes
-            </li>
-            <li>
-              <i class="fa-solid fa-shield-check"></i> Fugas en piscinas,
-              cisternas y techos
-            </li>
-            <li>
-              <i class="fa-solid fa-shield-check"></i> Inspección previa a
-              entrega de inmuebles
+            <li class="nav-item ms-lg-3">
+              <button type="button" class="btn btn-cta-nav btn-abrir-agendar" data-bs-toggle="modal" data-bs-target="#modalAgendar">
+                <i class="bi bi-calendar2-check me-2"></i>Agendar Inspección
+              </button>
             </li>
           </ul>
-          <a
-            href="tel:+18099124200"
-            class="btn btn-primary btn-block"
-          >
-            <i class="fa-solid fa-phone"></i> Llamar al (809) 912-4200
-          </a>
+        </div>
+
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <section id="inicio" class="hero-section">
+      <div class="hero-bg-overlay"></div>
+      <div class="hero-shape hero-shape-1"></div>
+      <div class="hero-shape hero-shape-2"></div>
+
+      <div class="container hero-content">
+        <div class="row align-items-center gy-5">
+          <div class="col-lg-7" data-aos="fade-right">
+            <div class="hero-badge">
+              <i class="bi bi-shield-check"></i>
+              <span>Tecnología de inspección avanzada</span>
+            </div>
+            <h1 class="hero-title">
+              ¿Problemas de
+              <span class="highlight-text">filtraciones</span>
+              o compras un apartamento nuevo?
+            </h1>
+            <p class="hero-subtitle">
+              Detectamos fugas con tecnología térmica y prevenimos vicios constructivos 
+              para <strong>proteger tu inversión</strong>. Resultados precisos, informes 
+              detallados y soluciones a tu medida.
+            </p>
+            <div class="hero-actions">
+              <a href="#contacto" class="btn btn-primary-cta">
+                <i class="bi bi-search me-2"></i>Cotizar Servicio
+              </a>
+              <a href="tel:8098572878" class="btn btn-secondary-outline">
+                <i class="bi bi-telephone me-2"></i>809-857-2878
+              </a>
+            </div>
+            <div class="hero-trust-badges">
+              <div class="trust-item">
+                <i class="bi bi-camera-video"></i>
+                <span>Cámara Térmica</span>
+              </div>
+              <div class="trust-divider"></div>
+              <div class="trust-item">
+                <i class="bi bi-soundwave"></i>
+                <span>Geófonos</span>
+              </div>
+              <div class="trust-divider"></div>
+              <div class="trust-item">
+                <i class="bi bi-file-earmark-text"></i>
+                <span>Informes Detallados</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-5 d-flex justify-content-center" data-aos="fade-left">
+            <div class="hero-visual">
+              <div class="hero-card-main">
+                <div class="hero-thermal-icon">
+                  <i class="bi bi-thermometer-sun"></i>
+                </div>
+                <p class="hero-card-label">Inspección Térmica</p>
+                <div class="thermal-scanner">
+                  <div class="scanner-line"></div>
+                  <div class="scan-grid">
+                    <div class="scan-dot hot"></div>
+                    <div class="scan-dot warm"></div>
+                    <div class="scan-dot cool"></div>
+                    <div class="scan-dot hot"></div>
+                    <div class="scan-dot warm"></div>
+                    <div class="scan-dot"></div>
+                    <div class="scan-dot cool"></div>
+                    <div class="scan-dot hot"></div>
+                    <div class="scan-dot warm"></div>
+                    <div class="scan-dot"></div>
+                    <div class="scan-dot hot"></div>
+                    <div class="scan-dot cool"></div>
+                  </div>
+                </div>
+                <div class="detection-badge badge-danger-glow">
+                  <svg class="warning-icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" fill="currentColor" opacity="0.25"/>
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                    <line x1="12" y1="9" x2="12" y2="13" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+                    <circle cx="12" cy="16.5" r="0.75" fill="currentColor"/>
+                  </svg>
+                  Fuga detectada
+                </div>
+              </div>
+              <div class="hero-stat-bubble bubble-1">
+                <span class="stat-number">+200</span>
+                <span class="stat-label">Inspecciones</span>
+              </div>
+              <div class="hero-stat-bubble bubble-2">
+                <i class="bi bi-patch-check-fill"></i>
+                <span class="stat-label">Certificados</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-scroll-hint">
+        <span>Scroll</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <section class="stats-strip">
+      <div class="container">
+        <div class="row stats-row">
+          <div class="col-6 col-md-3 stat-block">
+            <span class="stat-big" data-count="200">200+</span>
+            <p>Inspecciones realizadas</p>
+          </div>
+          <div class="col-6 col-md-3 stat-block">
+            <span class="stat-big">98<small>%</small></span>
+            <p>Clientes satisfechos</p>
+          </div>
+          <div class="col-6 col-md-3 stat-block">
+            <span class="stat-big">3</span>
+            <p>Servicios especializados</p>
+          </div>
+          <div class="col-6 col-md-3 stat-block">
+            <span class="stat-big">24<small>h</small></span>
+            <p>Respuesta garantizada</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Sección de Reseñas Estilo Amazon -->
-    <section class="reviews-section section-padding" id="resenas">
+    <section id="servicios" class="section-services">
       <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Opiniones Verificadas</span>
-          <h2>Lo que dicen nuestros clientes</h2>
-          <p>
-            La satisfacción y tranquilidad de quienes confían en Coteraf S.R.L.
-            es nuestra mejor carta de presentación.
-          </p>
+        <div class="section-header text-center">
+          <span class="section-tag">Lo que hacemos</span>
+          <h2 class="section-title">Nuestros <span class="accent">Servicios</span></h2>
+          <p class="section-desc">Cuatro áreas de especialización con tecnología de vanguardia para darte resultados certeros.</p>
         </div>
 
-        <div class="amazon-reviews-layout">
-          <!-- Columna Izquierda: Resumen de Calificaciones (Estilo Amazon) -->
-          <div class="reviews-summary-col">
-            <div class="summary-card">
-              <h3>Opiniones de clientes</h3>
-              <div class="overall-rating">
-                <div class="stars-display" id="promedio-estrellas">
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                </div>
-                <span class="rating-score" id="promedio-texto"
-                  >5.0 de 5</span
-                >
+        <div class="row g-4 justify-content-center">
+
+          <div class="col-12 col-md-6 col-lg-6">
+            <div class="service-card service-card-featured">
+              <div class="featured-badge badge-solicitado">
+                <svg class="star-icon-svg" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                Más solicitado
               </div>
-              <p class="total-ratings-count" id="total-resenas-texto">
-                Basado en 3 calificaciones globales
+              <div class="service-icon-wrap icon-yellow">
+                <i class="bi bi-building-check"></i>
+              </div>
+              <h3 class="service-title">Inspección de Apartamentos</h3>
+              <p class="service-desc">
+                Antes de comprar o mudarte, verificamos el estado real de la propiedad. 
+                Revisión completa de instalaciones, pisos, paredes y techos.
+              </p>
+              <ul class="service-features">
+                <li><i class="bi bi-check-circle-fill"></i> Instalaciones sanitarias</li>
+                <li><i class="bi bi-check-circle-fill"></i> Pisos, paredes y techos</li>
+                <li><i class="bi bi-check-circle-fill"></i> Sistemas eléctricos</li>
+                <li><i class="bi bi-check-circle-fill"></i> Reporte ejecutivo completo</li>
+              </ul>
+              <a href="#contacto" class="service-link">
+                Solicitar servicio <i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-6">
+            <div class="service-card">
+              <div class="service-icon-wrap icon-blue">
+                <i class="bi bi-droplet-fill"></i>
+              </div>
+              <h3 class="service-title">Detección de Filtraciones</h3>
+              <p class="service-desc">
+                Identificamos el origen exacto de fugas y filtraciones sin obra destructiva. 
+                Usamos cámaras termográficas e inspección visual especializada.
+              </p>
+              <ul class="service-features">
+                <li><i class="bi bi-check-circle-fill"></i> Inspección con cámara térmica</li>
+                <li><i class="bi bi-check-circle-fill"></i> Localización con geófono</li>
+                <li><i class="bi bi-check-circle-fill"></i> Sin demolición innecesaria</li>
+                <li><i class="bi bi-check-circle-fill"></i> Informe fotográfico</li>
+              </ul>
+              <a href="#contacto" class="service-link">
+                Solicitar servicio <i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-6">
+            <div class="service-card">
+              <div class="service-icon-wrap icon-teal">
+                <i class="bi bi-tools"></i>
+              </div>
+              <h3 class="service-title">Obras y Remodelaciones</h3>
+              <p class="service-desc">
+                Ejecutamos y acompañamos la construcción de obras y remodelaciones con un enfoque técnico preventivo para asegurar la máxima calidad.
+              </p>
+              <ul class="service-features">
+                <li><i class="bi bi-check-circle-fill"></i> Supervisión técnica de obra</li>
+                <li><i class="bi bi-check-circle-fill"></i> Prevención de vicios constructivos</li>
+                <li><i class="bi bi-check-circle-fill"></i> Consultoría especializada</li>
+              </ul>
+              <a href="#contacto" class="service-link">
+                Solicitar servicio <i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-6">
+            <div class="service-card">
+              <div class="service-icon-wrap" style="background: rgba(139, 92, 246, 0.1); color: #8b5cf6;">
+                <i class="bi bi-rulers"></i>
+              </div>
+              <h3 class="service-title">Diseños Hidrosanitarios</h3>
+              <p class="service-desc">
+                Diseño de sistemas sanitarios e hidráulicos preventivos para que tu obra quede bien desde el inicio y evites costosos problemas futuros.
+              </p>
+              <ul class="service-features">
+                <li><i class="bi bi-check-circle-fill"></i> Diseño sanitario e hidráulico</li>
+                <li><i class="bi bi-check-circle-fill"></i> Cálculo de redes de tuberías</li>
+                <li><i class="bi bi-check-circle-fill"></i> Planos isométricos y de detalles</li>
+              </ul>
+              <a href="#contacto" class="service-link">
+                Solicitar servicio <i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="proceso" class="section-proceso">
+      <div class="container">
+        <div class="row align-items-center gy-5">
+
+          <div class="col-lg-5">
+            <span class="section-tag">Por qué elegirnos</span>
+            <h2 class="section-title">Precisión técnica.<br /><span class="accent">Tranquilidad real.</span></h2>
+            <p class="section-desc mt-3">
+              No trabajamos a ciegas. Cada inspección está respaldada por equipos de diagnóstico profesional 
+              y entregamos un informe que te da certeza, no suposiciones.
+            </p>
+
+            <div class="why-items">
+              <div class="why-item">
+                <div class="why-icon"><i class="bi bi-camera-video-fill"></i></div>
+                <div class="why-text">
+                  <h4>Tecnología no invasiva</h4>
+                  <p>Cámaras termográficas y geófonos de alta precisión que detectan sin romper.</p>
+                </div>
+              </div>
+              <div class="why-item">
+                <div class="why-icon"><i class="bi bi-file-earmark-richtext-fill"></i></div>
+                <div class="why-text">
+                  <h4>Informe con fotografías</h4>
+                  <p>Recibes un reporte ejecutivo detallado con evidencia visual de cada hallazgo.</p>
+                </div>
+              </div>
+              <div class="why-item">
+                <div class="why-icon"><i class="bi bi-person-gear"></i></div>
+                <div class="why-text">
+                  <h4>Soluciones a tu medida</h4>
+                  <p>Después del diagnóstico, te orientamos con el plan de acción más eficiente.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6 offset-lg-1">
+            <div class="proceso-timeline">
+
+              <div class="proceso-step">
+                <div class="step-number">01</div>
+                <div class="step-content">
+                  <h4>Contacto y Cotización</h4>
+                  <p>Nos describes el problema por WhatsApp o el formulario. Te enviamos una cotización sin compromiso en menos de 24 horas.</p>
+                </div>
+              </div>
+
+              <div class="proceso-step">
+                <div class="step-number">02</div>
+                <div class="step-content">
+                  <h4>Inspección Técnica</h4>
+                  <p>Nuestro equipo va al lugar con cámara térmica y geófono. Diagnosticamos el problema con precisión milimétrica.</p>
+                </div>
+              </div>
+
+              <div class="proceso-step">
+                <div class="step-number">03</div>
+                <div class="step-content">
+                  <h4>Informe Detallado</h4>
+                  <p>Entregamos un reporte profesional con fotografías, ubicación exacta del problema y evidencia técnica.</p>
+                </div>
+              </div>
+
+              <div class="proceso-step">
+                <div class="step-number">04</div>
+                <div class="step-content">
+                  <h4>Plan de Solución</h4>
+                  <p>Te presentamos las opciones de solución con presupuesto transparente. Tú decides cómo proceder.</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="testimonios" class="section-testimonials">
+      <div class="container">
+        <div class="section-header text-center mb-4">
+          <span class="section-tag">Lo que dicen nuestros clientes</span>
+          <h2 class="section-title">Clientes que <span class="accent">confían en nosotros</span></h2>
+        </div>
+
+        <div class="reviews-summary-card mb-5">
+          <div class="summary-score">
+            <span id="average-score">5.0</span>
+            <div class="stars-outer"><div id="stars-inner"></div></div>
+            <p id="total-reviews-count" class="mb-0">Cargando evaluaciones...</p>
+          </div>
+
+          <div class="summary-bars">
+            <div class="bar-row"><span>5 ★</span><div class="bar-bg"><div id="bar-5" class="bar-fill"></div></div><span id="count-5">0</span></div>
+            <div class="bar-row"><span>4 ★</span><div class="bar-bg"><div id="bar-4" class="bar-fill"></div></div><span id="count-4">0</span></div>
+            <div class="bar-row"><span>3 ★</span><div class="bar-bg"><div id="bar-3" class="bar-fill"></div></div><span id="count-3">0</span></div>
+            <div class="bar-row"><span>2 ★</span><div class="bar-bg"><div id="bar-2" class="bar-fill"></div></div><span id="count-2">0</span></div>
+            <div class="bar-row"><span>1 ★</span><div class="bar-bg"><div id="bar-1" class="bar-fill"></div></div><span id="count-1">0</span></div>
+          </div>
+
+          <div class="summary-action text-center">
+            <button type="button" id="toggle-review-form" class="btn btn-cta-nav">Escribir una opinión</button>
+          </div>
+        </div>
+
+        <form id="review-form" class="review-form hidden mb-5" novalidate>
+          <h3 class="form-title mb-3" id="review-form-title">Deja tu evaluación</h3>
+          <div id="alerta-resena" class="alert alert-danger d-none" role="alert"></div>
+          
+          <div class="form-group-custom mb-3">
+            <label class="form-label-custom">Calificación:</label>
+            <div class="star-rating-input">
+              <span class="star-btn" data-value="1">★</span>
+              <span class="star-btn" data-value="2">★</span>
+              <span class="star-btn" data-value="3">★</span>
+              <span class="star-btn" data-value="4">★</span>
+              <span class="star-btn" data-value="5">★</span>
+            </div>
+          </div>
+
+          <div class="form-group-custom mb-3">
+            <label for="reviewer-name" class="form-label-custom">Tu Nombre *</label>
+            <input type="text" id="reviewer-name" class="form-control-custom" placeholder="Ej. Carlos Manuel" />
+          </div>
+
+          <div class="form-group-custom mb-3">
+            <label for="reviewer-comment" class="form-label-custom">Tu Opinión *</label>
+            <textarea id="reviewer-comment" class="form-control-custom textarea-custom" rows="3" placeholder="Cuéntanos tu experiencia con el servicio..."></textarea>
+          </div>
+
+          <div class="d-flex flex-wrap align-items-center gap-2 pt-2">
+            <button type="submit" id="review-submit-btn" class="btn btn-primary-cta">Publicar Opinión</button>
+            <button type="button" id="cancel-edit-btn" class="btn btn-secondary-outline d-none" style="color: var(--navy); border-color: var(--gray-400);">Cancelar</button>
+          </div>
+        </form>
+
+        <div id="reviews-grid" class="row g-4 justify-content-center"></div>
+      </div>
+    </section>
+
+    <section id="contacto" class="section-contacto">
+      <div class="container">
+        <div class="row align-items-stretch gy-5">
+
+          <div class="col-lg-5">
+            <div class="contact-info-panel">
+              <span class="section-tag light">Hablemos</span>
+              <h2 class="section-title light">Agenda tu<br /><span class="accent-yellow">inspección hoy</span></h2>
+              <p class="section-desc light mt-3">
+                Cuéntanos tu problema y te damos una cotización sin compromiso. 
+                Respondemos en menos de 24 horas.
               </p>
 
-              <!-- Barras de porcentaje por estrella -->
-              <div class="rating-bars" id="barras-calificacion">
-                <div class="bar-row">
-                  <span class="bar-label">5 estrellas</span>
-                  <div class="bar-track">
-                    <div
-                      class="bar-fill"
-                      id="barra-5"
-                      style="width: 100%"
-                    ></div>
+              <div class="contact-details">
+                <a href="tel:8098572878" class="contact-item">
+                  <div class="contact-item-icon"><i class="bi bi-telephone-fill"></i></div>
+                  <div>
+                    <span>Llámanos</span>
+                    <strong>809-857-2878</strong>
                   </div>
-                  <span class="bar-percent" id="porcentaje-5">100%</span>
-                </div>
-                <div class="bar-row">
-                  <span class="bar-label">4 estrellas</span>
-                  <div class="bar-track">
-                    <div class="bar-fill" id="barra-4" style="width: 0%"></div>
+                </a>
+                <a href="https://wa.me/18098572878" target="_blank" rel="noopener noreferrer" class="contact-item">
+                  <div class="contact-item-icon"><i class="bi bi-whatsapp"></i></div>
+                  <div>
+                    <span>WhatsApp</span>
+                    <strong>809-857-2878</strong>
                   </div>
-                  <span class="bar-percent" id="porcentaje-4">0%</span>
-                </div>
-                <div class="bar-row">
-                  <span class="bar-label">3 estrellas</span>
-                  <div class="bar-track">
-                    <div class="bar-fill" id="barra-3" style="width: 0%"></div>
+                </a>
+                <a href="https://instagram.com/coteraf.srl" target="_blank" rel="noopener noreferrer" class="contact-item">
+                  <div class="contact-item-icon"><i class="bi bi-instagram"></i></div>
+                  <div>
+                    <span>Instagram</span>
+                    <strong>@coteraf.srl</strong>
                   </div>
-                  <span class="bar-percent" id="porcentaje-3">0%</span>
-                </div>
-                <div class="bar-row">
-                  <span class="bar-label">2 estrellas</span>
-                  <div class="bar-track">
-                    <div class="bar-fill" id="barra-2" style="width: 0%"></div>
-                  </div>
-                  <span class="bar-percent" id="porcentaje-2">0%</span>
-                </div>
-                <div class="bar-row">
-                  <span class="bar-label">1 estrella</span>
-                  <div class="bar-track">
-                    <div class="bar-fill" id="barra-1" style="width: 0%"></div>
-                  </div>
-                  <span class="bar-percent" id="porcentaje-1">0%</span>
-                </div>
+                </a>
               </div>
 
-              <hr class="summary-divider" />
-
-              <div class="write-review-box">
-                <h4>Califica nuestro servicio</h4>
-                <p>Comparte tu experiencia con otros clientes en Santo Domingo.</p>
-                <button
-                  type="button"
-                  class="btn btn-outline-dark btn-block"
-                  id="btn-abrir-form-resena"
-                >
-                  <i class="fa-solid fa-pen-to-square"></i> Escribir una opinión
-                </button>
+              <div class="contact-availability">
+                <i class="bi bi-clock-fill"></i>
+                <span>Lun – Sáb: 8:00 AM – 6:00 PM</span>
               </div>
             </div>
           </div>
 
-          <!-- Columna Derecha: Formulario Desplegable + Lista de Reseñas -->
-          <div class="reviews-list-col">
-            <!-- Formulario para agregar reseña (oculto por defecto) -->
-            <div
-              class="new-review-form-card hidden"
-              id="contenedor-form-resena"
-            >
-              <div class="form-card-header">
-                <h3>Escribir una reseña</h3>
-                <button
-                  type="button"
-                  class="btn-close-form"
-                  id="btn-cerrar-form-resena"
-                  aria-label="Cerrar formulario"
-                >
-                  <i class="fa-solid fa-xmark"></i>
+          <div class="col-lg-7">
+            <div class="contact-form-card">
+              <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+                <div>
+                  <h3 class="form-title mb-1">Solicitar Cotización</h3>
+                  <p class="form-subtitle mb-0">Completa el formulario y te contactamos pronto.</p>
+                </div>
+                <button type="button" class="btn btn-cta-nav btn-abrir-agendar" data-bs-toggle="modal" data-bs-target="#modalAgendar">
+                  <i class="bi bi-calendar2-check me-2"></i>Agendar Inspección
                 </button>
               </div>
 
-              <form id="form-nueva-resena">
-                <div class="form-group">
-                  <label>Calificación general *</label>
-                  <div class="star-picker" id="selector-estrellas">
-                    <i class="fa-solid fa-star active" data-valor="1"></i>
-                    <i class="fa-solid fa-star active" data-valor="2"></i>
-                    <i class="fa-solid fa-star active" data-valor="3"></i>
-                    <i class="fa-solid fa-star active" data-valor="4"></i>
-                    <i class="fa-solid fa-star active" data-valor="5"></i>
+              <form id="contactForm" action="https://formspree.io/f/xgaaldeq" method="POST">
+                <div class="row g-3">
+                  <div class="col-12 col-md-6">
+                    <div class="form-group-custom">
+                      <label for="nombre" class="form-label-custom">Nombre completo *</label>
+                      <div class="input-wrapper">
+                        <i class="bi bi-person input-icon"></i>
+                        <input type="text" id="nombre" name="nombre" class="form-control-custom"
+                          placeholder="Tu nombre" required />
+                      </div>
+                      <div class="field-error" id="nombreError">Por favor ingresa tu nombre.</div>
+                    </div>
                   </div>
-                  <input
-                    type="hidden"
-                    id="resena-calificacion"
-                    name="calificacion"
-                    value="5"
-                  />
-                </div>
-
-                <div class="form-row">
-                  <div class="form-group">
-                    <label for="resena-nombre">Tu nombre *</label>
-                    <input
-                      type="text"
-                      id="resena-nombre"
-                      maxlength="80"
-                      required
-                      placeholder="Ej. Carlos Méndez"
-                    />
+                  <div class="col-12 col-md-6">
+                    <div class="form-group-custom">
+                      <label for="telefono" class="form-label-custom">Teléfono *</label>
+                      <div class="input-wrapper">
+                        <i class="bi bi-telephone input-icon"></i>
+                        <input type="tel" id="telefono" name="telefono" class="form-control-custom"
+                          placeholder="809-000-0000" required />
+                      </div>
+                      <div class="field-error" id="telefonoError">Por favor ingresa un teléfono válido.</div>
+                    </div>
                   </div>
-                  <div class="form-group">
-                    <label for="resena-servicio">Servicio realizado *</label>
-                    <select id="resena-servicio" required>
-                      <option value="Detección de Filtraciones">
-                        Detección de Filtraciones
-                      </option>
-                      <option value="Inspección de Apartamentos">
-                        Inspección de Apartamentos
-                      </option>
-                      <option value="Obras y Remodelaciones">
-                        Obras y Remodelaciones
-                      </option>
-                      <option value="Diseños Hidrosanitarios">
-                        Diseños Hidrosanitarios
-                      </option>
-                    </select>
+                  <div class="col-12">
+                    <div class="form-group-custom">
+                      <label for="correo" class="form-label-custom">Correo electrónico *</label>
+                      <div class="input-wrapper">
+                        <i class="bi bi-envelope input-icon"></i>
+                        <input type="email" id="correo" name="correo" class="form-control-custom"
+                          placeholder="tucorreo@email.com" required />
+                      </div>
+                      <div class="field-error" id="correoError">Por favor ingresa un correo válido.</div>
+                    </div>
                   </div>
-                </div>
-
-                <div class="form-group">
-                  <label for="resena-comentario">Tu opinión *</label>
-                  <textarea
-                    id="resena-comentario"
-                    rows="3"
-                    maxlength="600"
-                    required
-                    placeholder="¿Qué problema tenías y cómo fue el trabajo de Coteraf S.R.L.?"
-                  ></textarea>
-                </div>
-
-                <div class="form-actions-inline">
-                  <button type="submit" class="btn btn-primary">
-                    <i class="fa-solid fa-check"></i> Publicar Reseña
-                  </button>
+                  <div class="col-12">
+                    <div class="form-group-custom">
+                      <label for="servicio" class="form-label-custom">¿Qué servicio necesitas? *</label>
+                      <div class="input-wrapper select-wrapper">
+                        <i class="bi bi-briefcase input-icon"></i>
+                        <select id="servicio" name="servicio" class="form-control-custom" required>
+                          <option value="" disabled selected>Selecciona un servicio...</option>
+                          <option value="filtraciones">Detección de Filtraciones</option>
+                          <option value="apartamentos">Inspección de Apartamentos</option>
+                          <option value="obras">Obras y Remodelaciones</option>
+                          <option value="diseños">Diseños Hidrosanitarios</option>
+                          <option value="otro">Otro / No sé cuál necesito</option>
+                        </select>
+                        <i class="bi bi-chevron-down select-arrow"></i>
+                      </div>
+                      <div class="field-error" id="servicioError">Por favor selecciona un servicio.</div>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <div class="form-group-custom">
+                      <label for="mensaje" class="form-label-custom">Describe el problema</label>
+                      <div class="input-wrapper">
+                        <i class="bi bi-chat-text input-icon input-icon-textarea"></i>
+                        <textarea id="mensaje" name="mensaje" class="form-control-custom textarea-custom"
+                          placeholder="Ej: Tengo manchas de humedad en el techo del dormitorio principal, parecen provenir del apartamento de arriba..."
+                          rows="4"></textarea>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <button type="submit" class="btn btn-submit-form" id="submitBtn">
+                      <span class="btn-text"><i class="bi bi-send me-2"></i>Enviar Solicitud</span>
+                      <span class="btn-loading d-none">
+                        <span class="spinner-border spinner-border-sm me-2" role="status"></span>Enviando...
+                      </span>
+                    </button>
+                  </div>
                 </div>
               </form>
-            </div>
 
-            <!-- Lista de reseñas publicadas -->
-            <div class="reviews-feed" id="lista-resenas">
-              <!-- Las reseñas se cargan dinámicamente desde script.js -->
+              <div class="form-success d-none" id="formSuccess">
+                <div class="success-icon"><i class="bi bi-check-circle-fill"></i></div>
+                <h4>¡Solicitud enviada!</h4>
+                <p>Gracias por contactarnos. Te responderemos en menos de 24 horas.</p>
+                <a href="https://wa.me/18098572878" target="_blank" rel="noopener noreferrer" class="btn btn-wa-success">
+                  <i class="bi bi-whatsapp me-2"></i>También puedes escribirnos por WhatsApp
+                </a>
+              </div>
+
             </div>
           </div>
+
         </div>
       </div>
     </section>
 
-    <!-- Sección de Contacto y Mapa -->
-    <section class="contact section-padding bg-light" id="contacto">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Contáctanos</span>
-          <h2>Solicita tu Inspección o Cotización</h2>
-          <p>
-            Completa el formulario o contáctanos directamente por teléfono o
-            WhatsApp. Respondemos a la brevedad.
-          </p>
-        </div>
+  </main>
 
-        <div class="contact-grid">
-          <!-- Información de Contacto -->
-          <div class="contact-info-card">
-            <h3>Información de Contacto</h3>
-            <p class="contact-desc">
-              Estamos listos para atender emergencias de filtraciones y
-              proyectos programados en todo el Gran Santo Domingo.
-            </p>
-
-            <div class="info-list">
-              <div class="info-item">
-                <div class="info-icon">
-                  <i class="fa-solid fa-phone-volume"></i>
-                </div>
-                <div>
-                  <span class="info-label">Teléfono / WhatsApp</span>
-                  <a href="tel:+18099124200" class="info-value"
-                    >(809) 912-4200</a
-                  >
-                </div>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row gy-4 align-items-center">
+        <div class="col-md-4">
+          <a class="brand-logo footer-brand css-logo-container" href="#inicio" style="margin-bottom: 12px;">
+            <div class="css-icon" style="transform: scale(0.85); margin-right: -4px;">
+              <div class="css-chimney"></div>
+              <div class="css-roof-left">
+                <div class="css-road-lines"></div>
               </div>
-
-              <div class="info-item">
-                <div class="info-icon">
-                  <i class="fa-solid fa-location-dot"></i>
-                </div>
-                <div>
-                  <span class="info-label">Dirección Oficina</span>
-                  <span class="info-value"
-                    >Calle José Gabriel García, Esq. El Número, Gazcue, Santo
-                    Domingo, R.D.</span
-                  >
-                </div>
-              </div>
-
-              <div class="info-item">
-                <div class="info-icon">
-                  <i class="fa-solid fa-clock"></i>
-                </div>
-                <div>
-                  <span class="info-label">Horario de Atención</span>
-                  <span class="info-value"
-                    >Lunes a Viernes: 8:00 AM – 6:00 PM<br />Sábados: 8:30 AM –
-                    1:00 PM</span
-                  >
-                </div>
+              <div class="css-roof-right"></div>
+            </div>
+            <div class="css-text-wrapper">
+              <div class="css-brand-name">Coteraf<span class="css-brand-srl">S.R.L.</span></div>
+              <div class="css-brand-tagline">
+                <span class="css-brand-line"></span>
+                SOLUCIÓN A TUS PROYECTOS
               </div>
             </div>
-
-            <div class="map-container">
-              <iframe
-                title="Ubicación Coteraf S.R.L. en Gazcue, Santo Domingo"
-                src="https://www.google.com/maps?q=Calle+Jos%C3%A9+Gabriel+Garc%C3%ADa,+Gazcue,+Santo+Domingo&output=embed"
-                width="100%"
-                height="200"
-                style="border: 0; border-radius: 10px"
-                allowfullscreen=""
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-              >
-              </iframe>
-            </div>
-          </div>
-
-          <!-- Formulario de Cotización -->
-          <div class="contact-form-card">
-            <h3>Envíanos los detalles de tu caso</h3>
-            <form
-              id="cotizacion-form"
-              action="https://formspree.io/f/mqeypryo"
-              method="POST"
-            >
-              <input
-                type="hidden"
-                name="_subject"
-                value="Nueva Solicitud de Cotización - Web Coteraf S.R.L."
-              />
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="nombre">Nombre completo *</label>
-                  <input
-                    type="text"
-                    id="nombre"
-                    name="nombre"
-                    required
-                    placeholder="Ej. Juan Pérez"
-                  />
-                </div>
-                <div class="form-group">
-                  <label for="telefono">Teléfono / WhatsApp *</label>
-                  <input
-                    type="tel"
-                    id="telefono"
-                    name="telefono"
-                    required
-                    placeholder="Ej. 809-555-0000"
-                  />
-                </div>
-              </div>
-
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="servicio">Servicio requerido *</label>
-                  <select id="servicio" name="servicio" required>
-                    <option value="" disabled selected>
-                      Selecciona un servicio
-                    </option>
-                    <option value="Detección de Filtraciones">
-                      Detección y Reparación de Filtraciones
-                    </option>
-                    <option value="Inspección de Apartamentos">
-                      Inspección de Apartamentos / Propiedades
-                    </option>
-                    <option value="Obras y Remodelaciones">
-                      Obras y Remodelaciones
-                    </option>
-                    <option value="Diseños Hidrosanitarios">
-                      Diseños Hidrosanitarios
-                    </option>
-                    <option value="Otro">Otro / Consulta General</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label for="sector">Sector o Ciudad *</label>
-                  <input
-                    type="text"
-                    id="sector"
-                    name="sector"
-                    required
-                    placeholder="Ej. Gazcue, Piantini, Naco..."
-                  />
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label for="mensaje">Describe brevemente el problema *</label>
-                <textarea
-                  id="mensaje"
-                  name="mensaje"
-                  rows="4"
-                  required
-                  placeholder="Cuéntanos dónde notas la filtración, humedad o qué proyecto deseas realizar..."
-                ></textarea>
-              </div>
-
-              <button type="submit" class="btn btn-primary btn-block btn-lg">
-                <i class="fa-solid fa-paper-plane"></i> Enviar Solicitud
-              </button>
-
-              <div id="form-feedback" class="form-feedback"></div>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-      <div class="container footer-grid">
-        <div class="footer-brand">
-          <div class="logo footer-logo">
-            <div class="logo-icon">
-              <i class="fa-solid fa-droplet-slash"></i>
-            </div>
-            <div class="logo-text">
-              <span class="brand-name">COTERAF</span>
-              <span class="brand-sub">S.R.L.</span>
-            </div>
-          </div>
-          <p>
-            Expertos en detección de filtraciones sin romper, inspección técnica
-            de propiedades, remodelaciones y diseños hidrosanitarios en
-            República Dominicana.
-          </p>
-        </div>
-
-        <div class="footer-links">
-          <h4>Enlaces Rápidos</h4>
-          <ul>
-            <li><a href="#inicio">Inicio</a></li>
-            <li><a href="#servicios">Servicios</a></li>
-            <li><a href="#tecnologia">Tecnología</a></li>
-            <li><a href="#nosotros">Nosotros</a></li>
-            <li><a href="#resenas">Reseñas</a></li>
-            <li><a href="#contacto">Contacto</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-contact">
-          <h4>Contacto Directo</h4>
-          <p><i class="fa-solid fa-phone"></i> (809) 912-4200</p>
-          <p>
-            <i class="fa-solid fa-location-dot"></i> Calle José Gabriel García,
-            Esq. El Número, Gazcue, Santo Domingo
-          </p>
-          <a
-            href="https://wa.me/18099124200"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-whatsapp btn-sm mt-2"
-          >
-            <i class="fa-brands fa-whatsapp"></i> Escríbenos por WhatsApp
           </a>
         </div>
+        <div class="col-md-4 text-md-center">
+          <div class="footer-links">
+            <a href="#inicio">Inicio</a>
+            <a href="#servicios">Servicios</a>
+            <a href="#proceso">Proceso</a>
+            <a href="#testimonios">Reseñas</a>
+            <a href="#contacto">Contacto</a>
+          </div>
+        </div>
+        <div class="col-md-4 text-md-end">
+          <div class="footer-social">
+            <a href="https://instagram.com/coteraf.srl" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <i class="bi bi-instagram"></i>
+            </a>
+            <a href="https://wa.me/18098572878" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+              <i class="bi bi-whatsapp"></i>
+            </a>
+            <a href="tel:8098572878" aria-label="Teléfono">
+              <i class="bi bi-telephone-fill"></i>
+            </a>
+          </div>
+          <p class="footer-phone"><i class="bi bi-telephone me-1"></i>809-857-2878</p>
+        </div>
       </div>
-
       <div class="footer-bottom">
-        <div class="container">
-          <p>
-            &copy; <span id="year"></span> Coteraf S.R.L. Todos los derechos
-            reservados.
-          </p>
-        </div>
-      </div>
-
-      <div class="developer-watermark">
-        Desarrollado por Ing. Josue Cordero
-      </div>
-    </footer>
-
-    <!-- Botón Flotante de WhatsApp -->
-    <a
-      href="https://wa.me/18099124200?text=Hola%20Coteraf%20S.R.L.,%20me%20gustar%C3%ADa%20solicitar%20informaci%C3%B3n."
-      class="whatsapp-float"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Contactar por WhatsApp"
-    >
-      <i class="fa-brands fa-whatsapp"></i>
-      <span class="tooltip-wa">¿Necesitas ayuda? Escríbenos</span>
-    </a>
-
-    <!-- Modal de Login Administrativo -->
-    <div class="modal-overlay hidden" id="modal-login">
-      <div class="modal-box">
-        <div class="modal-header">
-          <h3><i class="fa-solid fa-lock"></i> Acceso Administrativo</h3>
-          <button
-            type="button"
-            class="btn-close-modal"
-            id="btn-cerrar-login"
-            aria-label="Cerrar modal"
-          >
-            <i class="fa-solid fa-xmark"></i>
-          </button>
-        </div>
-        <form id="form-login-admin">
-          <p class="modal-desc">
-            Ingresa tus credenciales para moderar las reseñas de clientes.
-          </p>
-          <div class="form-group">
-            <label for="usuario-admin">Usuario</label>
-            <input
-              type="text"
-              id="usuario-admin"
-              required
-              autocomplete="username"
-              placeholder="Ingresa tu usuario"
-            />
-          </div>
-          <div class="form-group">
-            <label for="clave-admin">Contraseña</label>
-            <input
-              type="password"
-              id="clave-admin"
-              required
-              autocomplete="current-password"
-              placeholder="••••••••"
-            />
-          </div>
-          <div id="login-error" class="login-error hidden">
-            Usuario o contraseña incorrectos.
-          </div>
-          <button type="submit" class="btn btn-primary btn-block">
-            Iniciar Sesión
-          </button>
-        </form>
+        <p>&copy; 2026 Coteraf S.R.L. Todos los derechos reservados. República Dominicana.</p>
+        <p class="developer-credit">Diseñado y desarrollado por <strong>Ing. Josué Cordero</strong></p>
       </div>
     </div>
+  </footer>
 
-    <script src="script.js"></script>
-  </body>
+  <a href="https://wa.me/18098572878?text=Hola%20Coteraf%2C%20me%20gustar%C3%ADa%20obtener%20una%20cotización%20de%20inspección."
+    class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp">
+    <i class="bi bi-whatsapp"></i>
+    <span class="wa-pulse"></span>
+  </a>
+
+  <div class="modal fade" id="modalLogin" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="border-radius: 16px; border: none;">
+        <div class="modal-header" style="background: var(--navy); color: var(--white); border-top-left-radius: 16px; border-top-right-radius: 16px;">
+          <h5 class="modal-title"><i class="bi bi-shield-lock me-2 text-warning"></i>Acceso Administrativo</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div id="alerta-login" class="alert d-none" role="alert"></div>
+          <form id="form-login" novalidate>
+            <div class="mb-3">
+              <label for="usuario-admin" class="form-label-custom">Usuario *</label>
+              <input type="text" id="usuario-admin" class="form-control-custom" style="padding-left: 16px;" placeholder="Ingresa tu usuario" />
+            </div>
+            <div class="mb-3">
+              <label for="clave-admin" class="form-label-custom">Contraseña *</label>
+              <input type="password" id="clave-admin" class="form-control-custom" style="padding-left: 16px;" placeholder="••••••••" />
+            </div>
+            <button type="submit" id="btn-ingresar" class="btn btn-submit-form">
+              Iniciar Sesión
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modalAgendar" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content" style="border-radius: 16px; border: none;">
+        <div class="modal-header" style="background: var(--navy); color: var(--white); border-top-left-radius: 16px; border-top-right-radius: 16px;">
+          <h5 class="modal-title"><i class="bi bi-calendar2-check me-2 text-warning"></i>Agendar Inspección Técnica</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div id="alerta-agendar" class="alert alert-danger d-none" role="alert"></div>
+
+          <form id="agendarForm" action="https://formspree.io/f/xgaaldeq" method="POST" novalidate>
+            <input type="hidden" name="_subject" value="Nueva Inspección Agendada - Coteraf S.R.L." />
+            <input type="hidden" name="tipo_solicitud" value="Agendamiento de Inspección" />
+
+            <div class="row g-3">
+              <div class="col-12 col-md-6">
+                <label for="agendar-nombre" class="form-label-custom">Nombre completo *</label>
+                <div class="input-wrapper">
+                  <i class="bi bi-person input-icon"></i>
+                  <input type="text" id="agendar-nombre" name="nombre" class="form-control-custom" placeholder="Tu nombre" required />
+                </div>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label for="agendar-telefono" class="form-label-custom">Teléfono / WhatsApp *</label>
+                <div class="input-wrapper">
+                  <i class="bi bi-telephone input-icon"></i>
+                  <input type="tel" id="agendar-telefono" name="telefono" class="form-control-custom" placeholder="809-000-0000" required />
+                </div>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label for="agendar-correo" class="form-label-custom">Correo electrónico *</label>
+                <div class="input-wrapper">
+                  <i class="bi bi-envelope input-icon"></i>
+                  <input type="email" id="agendar-correo" name="correo" class="form-control-custom" placeholder="tucorreo@email.com" required />
+                </div>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label for="agendar-servicio" class="form-label-custom">Tipo de inspección *</label>
+                <div class="input-wrapper select-wrapper">
+                  <i class="bi bi-briefcase input-icon"></i>
+                  <select id="agendar-servicio" name="servicio" class="form-control-custom" required>
+                    <option value="" disabled selected>Selecciona un servicio...</option>
+                    <option value="Inspección de Apartamentos">Inspección de Apartamentos</option>
+                    <option value="Detección de Filtraciones">Detección de Filtraciones</option>
+                    <option value="Obras y Remodelaciones">Obras y Remodelaciones</option>
+                    <option value="Diseños Hidrosanitarios">Diseños Hidrosanitarios</option>
+                  </select>
+                  <i class="bi bi-chevron-down select-arrow"></i>
+                </div>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label for="agendar-fecha" class="form-label-custom">Fecha preferida (Lun – Sáb) *</label>
+                <div class="input-wrapper">
+                  <i class="bi bi-calendar-event input-icon"></i>
+                  <input type="date" id="agendar-fecha" name="fecha_inspeccion" class="form-control-custom" required />
+                </div>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label for="agendar-horario" class="form-label-custom">Horario preferido *</label>
+                <div class="input-wrapper select-wrapper">
+                  <i class="bi bi-clock input-icon"></i>
+                  <select id="agendar-horario" name="horario_inspeccion" class="form-control-custom" required>
+                    <option value="" disabled selected>Selecciona un bloque...</option>
+                    <option value="Mañana (8:00 AM - 12:00 PM)">Mañana (8:00 AM – 12:00 PM)</option>
+                    <option value="Tarde (2:00 PM - 6:00 PM)">Tarde (2:00 PM – 6:00 PM)</option>
+                  </select>
+                  <i class="bi bi-chevron-down select-arrow"></i>
+                </div>
+              </div>
+
+              <div class="col-12">
+                <label for="agendar-direccion" class="form-label-custom">Sector / Dirección de la propiedad *</label>
+                <div class="input-wrapper">
+                  <i class="bi bi-geo-alt input-icon"></i>
+                  <input type="text" id="agendar-direccion" name="direccion" class="form-control-custom" placeholder="Ej. Piantini, Santo Domingo / Residencial..." required />
+                </div>
+              </div>
+
+              <div class="col-12">
+                <label for="agendar-notas" class="form-label-custom">Detalles adicionales (opcional)</label>
+                <div class="input-wrapper">
+                  <i class="bi bi-chat-text input-icon input-icon-textarea"></i>
+                  <textarea id="agendar-notas" name="notas" class="form-control-custom textarea-custom" rows="3" placeholder="Ej. Apartamento 4B, disponibilidad de acceso, referencia..."></textarea>
+                </div>
+              </div>
+
+              <div class="col-12">
+                <button type="submit" class="btn btn-submit-form" id="agendarSubmitBtn">
+                  <span class="btn-text"><i class="bi bi-calendar-check me-2"></i>Confirmar Solicitud de Cita</span>
+                  <span class="btn-loading d-none">
+                    <span class="spinner-border spinner-border-sm me-2" role="status"></span>Agendando...
+                  </span>
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <div class="form-success d-none" id="agendarSuccess">
+            <div class="success-icon"><i class="bi bi-calendar2-check-fill"></i></div>
+            <h4>¡Solicitud de inspección recibida!</h4>
+            <p id="agendar-resumen-texto">Hemos recibido tu solicitud de fecha y horario. Nos comunicaremos contigo pronto para confirmar la visita.</p>
+            <div class="d-flex flex-wrap justify-content-center gap-2">
+              <a href="https://wa.me/18098572878" target="_blank" rel="noopener noreferrer" id="btn-wa-agendar" class="btn btn-wa-success">
+                <i class="bi bi-whatsapp me-2"></i>Confirmar por WhatsApp
+              </a>
+              <button type="button" id="btn-nueva-cita" class="btn btn-secondary-outline" style="color: var(--navy); border-color: var(--gray-400);">
+                Agendar otra fecha
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js?v=6"></script>
+</body>
 </html>
